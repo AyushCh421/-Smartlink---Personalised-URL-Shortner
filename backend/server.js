@@ -27,6 +27,8 @@ app.use(express.json({ limit: '10kb' }));
 app.use(mongoSanitize());
 app.use(morgan('combined', { stream: { write: msg => logger.info(msg.trim()) } }));
 
+app.get('/', (req, res) => res.json({ service: 'SmartLink API', status: 'ok' }));
+
 app.use('/api/auth', authRoutes);
 app.use('/api/urls', urlRoutes);
 app.use('/api/analytics', analyticsRoutes);
